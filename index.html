@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счётчик посещений</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #0d9488, #065f46);
+            color: #fff;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: 48px 64px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+        .counter {
+            font-size: 72px;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+        .hint { opacity: 0.75; font-size: 14px; }
+        .refresh {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 22px;
+            border-radius: 10px;
+            background: #fbbf24;
+            color: #1f2937;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Счётчик посещений</h1>
+        <div class="counter">{{ visits }}</div>
+        <p class="hint">Значение ключа <b>visits</b> из Redis (INCR при каждом заходе)</p>
+        <a class="refresh" href="/">Обновить страницу — счётчик вырастет</a>
+    </div>
+</body>
+</html>
